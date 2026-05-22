@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MoodTunes AI</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span>
+          </div>
+          <div>
+            <h1>MoodTunes AI</h1>
+            <p>Real time emotion music console</p>
+          </div>
+        </div>
+        <div class="status-strip" aria-label="System status">
+          <span class="status-pill" id="modelStatus">Model: loading</span>
+          <span class="status-pill" id="spotifyStatus">Spotify: loading</span>
+          <span class="status-pill" id="frameStatus">Frames: 0</span>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="panel stage-panel" aria-labelledby="cameraTitle">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Camera</span>
+              <h2 id="cameraTitle">Live Expression Feed</h2>
+            </div>
+            <div class="live-badge" id="liveBadge">Standby</div>
+          </div>
+
+          <div class="video-shell">
+            <video id="webcam" autoplay muted playsinline></video>
+            <canvas id="overlayCanvas"></canvas>
+            <div class="scan-grid"></div>
+            <div class="camera-placeholder" id="cameraPlaceholder">
+              <strong>Camera standby</strong>
+              <span>Start capture to begin mood analysis</span>
+            </div>
+          </div>
+
+          <div class="control-bar">
+            <button class="primary-button" id="startButton" type="button">Start Camera</button>
+            <button class="ghost-button" id="stopButton" type="button" disabled>Stop</button>
+            <label class="toggle-control">
+              <input id="autoMusic" type="checkbox" checked />
+              <span>Auto player</span>
+            </label>
+            <label class="range-control">
+              <span>Cadence</span>
+              <input id="cadenceRange" type="range" min="900" max="3000" step="300" value="1500" />
+            </label>
+          </div>
+        </section>
+
+        <section class="panel mood-panel" aria-labelledby="moodTitle">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Mood</span>
+              <h2 id="moodTitle">Emotion Signal</h2>
+            </div>
+            <span class="confidence-chip" id="confidenceChip">0%</span>
+          </div>
+
+          <div class="emotion-core" id="emotionCore">
+            <div class="pulse-ring"></div>
+            <div>
+              <span id="primaryEmotion">Neutral</span>
+              <small id="emotionLabel">Awaiting signal</small>
+            </div>
+          </div>
+
+          <div class="score-list" id="scoreList"></div>
+          <div class="face-list" id="faceList"></div>
+        </section>
+
+        <section class="panel music-panel" aria-labelledby="musicTitle">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Music</span>
+              <h2 id="musicTitle">Adaptive Spotify Queue</h2>
+            </div>
+            <a class="open-link" id="openSpotify" href="https://open.spotify.com" target="_blank" rel="noreferrer">Open</a>
+          </div>
+
+          <canvas class="waveform" id="waveformCanvas" width="860" height="180"></canvas>
+
+          <div class="track-meta">
+            <div>
+              <span class="track-kicker" id="recommendationLabel">Focused flow</span>
+              <h3 id="trackName">Deep Focus</h3>
+              <p id="trackReason">The player will adapt after the first analyzed frame.</p>
+            </div>
+            <div class="music-metrics">
+              <span id="energyMetric">Energy 44%</span>
+              <span id="valenceMetric">Valence 55%</span>
+            </div>
+          </div>
+
+          <iframe
+            id="spotifyFrame"
+            title="Spotify player"
+            src="https://open.spotify.com/embed/playlist/37i9dQZF1DWZeKCadgRdKQ"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+          ></iframe>
+
+          <div class="feedback-row">
+            <button class="ghost-button" id="likedButton" type="button">Helpful</button>
+            <button class="ghost-button" id="savedButton" type="button">Save mood</button>
+            <button class="ghost-button" id="skippedButton" type="button">Skip mood</button>
+          </div>
+        </section>
+
+        <section class="panel history-panel" aria-labelledby="historyTitle">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Timeline</span>
+              <h2 id="historyTitle">Mood History</h2>
+            </div>
+            <span class="status-pill" id="dominantEmotion">Dominant: neutral</span>
+          </div>
+          <canvas class="history-chart" id="historyCanvas" width="860" height="260"></canvas>
+          <div class="history-list" id="historyList"></div>
+        </section>
+
+        <section class="panel analytics-panel" aria-labelledby="analyticsTitle">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Analytics</span>
+              <h2 id="analyticsTitle">Wellness Dashboard</h2>
+            </div>
+          </div>
+
+          <div class="metric-grid">
+            <div class="metric">
+              <span>Stress</span>
+              <strong id="stressIndex">0%</strong>
+            </div>
+            <div class="metric">
+              <span>Calm</span>
+              <strong id="calmIndex">0%</strong>
+            </div>
+            <div class="metric">
+              <span>Volatility</span>
+              <strong id="volatilityIndex">0%</strong>
+            </div>
+            <div class="metric">
+              <span>Avg confidence</span>
+              <strong id="avgConfidence">0%</strong>
+            </div>
+          </div>
+
+          <div class="alert-stack" id="alertStack"></div>
+          <div class="emotion-distribution" id="emotionDistribution"></div>
+        </section>
+      </main>
+    </div>
+
+    <canvas id="captureCanvas" hidden></canvas>
+    <script src="/static/app.js" type="module"></script>
+  </body>
+</html>
+

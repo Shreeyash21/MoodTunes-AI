@@ -1,0 +1,5 @@
+# Optional deep learning emotion model support.
+# Use Python 3.10-3.12 for the widest TensorFlow and DeepFace compatibility.
+deepface>=0.0.93
+tensorflow>=2.15; python_version < "3.13"
+

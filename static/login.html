@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MoodTunes AI — Sign in</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell" style="display:grid;place-items:center;min-height:100vh;">
+      <div class="panel" style="max-width:880px;width:100%;display:grid;grid-template-columns:1fr 420px;gap:0;align-items:stretch;">
+        <div style="padding:28px 32px;background:linear-gradient(180deg,rgba(52,245,197,0.04),transparent);">
+          <div class="brand" style="padding-bottom:8px;">
+            <div class="brand-mark"><span></span></div>
+            <div>
+              <h1>MoodTunes AI</h1>
+              <p>Real-time emotion-aware music recommendations</p>
+            </div>
+          </div>
+          <div style="margin-top:22px;color:var(--muted);line-height:1.5;">Sign in to save sessions, feedback, and personalized recommendations. You can try the app without signing in — authentication enables persistence across devices.</div>
+          <p style="margin-top:18px;color:var(--muted);font-size:0.9rem;">Privacy: only your session id and preference feedback are stored.</p>
+        </div>
+
+        <div style="padding:24px;">
+          <div class="panel-head">
+            <h2>Sign in</h2>
+            <div id="auth-status" class="status-pill">Checking…</div>
+          </div>
+
+          <form id="login-form" style="display:grid;gap:10px;margin-top:8px;">
+            <label for="email">Email address</label>
+            <input id="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+
+            <label for="password">Password</label>
+            <input id="password" type="password" autocomplete="current-password" required placeholder="At least 8 characters" />
+
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button id="sign-in" class="primary-button" type="submit">Sign in / Sign up</button>
+              <a href="/" class="ghost-button open-link" style="text-decoration:none;padding:8px 12px;">Continue without signing in</a>
+            </div>
+          </form>
+
+          <div style="display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--muted);">
+            <div style="flex:1;height:1px;background:var(--line)"></div>
+            <div>or</div>
+            <div style="flex:1;height:1px;background:var(--line)"></div>
+          </div>
+
+          <div style="display:grid;gap:10px;">
+            <button id="github-login" class="ghost-button" disabled>OAuth disabled</button>
+          </div>
+
+          <p style="margin-top:16px;color:var(--muted);font-size:0.86rem;">Need help? See the <a href="/static/README.html" style="color:var(--teal)">docs</a> or contact support.</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Local mock sign in: stores the email in localStorage and redirects to the app
+      (function () {
+        const form = document.getElementById('login-form');
+        const status = document.getElementById('auth-status');
+        form.addEventListener('submit', (ev) => {
+          ev.preventDefault();
+          const email = document.getElementById('email').value.trim();
+          if (!email) {
+            status.innerText = 'Enter a valid email';
+            return;
+          }
+          localStorage.setItem('moodtunes-user-email', email);
+          status.innerText = `Signed in as ${email}`;
+          setTimeout(() => (window.location.href = '/'), 700);
+        });
+      })();
+    </script>
+    <script type="module" src="/static/app.js"></script>
+  </body>
+</html>
